@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://igwm1oqtxx11"]
+
+[ext_resource type="PackedScene" uid="uid://c03rvks57si5y" path="res://level_sample.tscn" id="1_vhjmk"]
+
+[node name="Node2D" type="Node2D" unique_id=322491936]
+
+[node name="levelSample" parent="." unique_id=656402220 instance=ExtResource("1_vhjmk")]
+levelID = 1
+
+[node name="Ball" parent="levelSample" index="4" unique_id=25111045]
+position = Vector2(75, 124)
+
+[node name="CollisionShape2D" parent="levelSample/Star" parent_id_path=PackedInt32Array(656402220, 1109524826) index="0" unique_id=212980576]
+position = Vector2(266, 237)
+
+[node name="CollisionShape2D" parent="levelSample/Star2" parent_id_path=PackedInt32Array(656402220, 1784611903) index="0" unique_id=1035327153]
+position = Vector2(38, 316)
+
+[node name="CollisionShape2D" parent="levelSample/Star3" parent_id_path=PackedInt32Array(656402220, 369519476) index="0" unique_id=282654321]
+position = Vector2(206, 431)
+
+[node name="Wall" parent="levelSample/Wall Horizontal" parent_id_path=PackedInt32Array(656402220, 1906297426) index="0" unique_id=887388451]
+position = Vector2(464, 472)
+
+[node name="Wall" parent="levelSample/Wall Vertical" parent_id_path=PackedInt32Array(656402220, 1322010234) index="0" unique_id=1799765203]
+position = Vector2(204, 186)
+
+[node name="Wall" parent="levelSample/Wall Vertical/Wall" index="0" unique_id=2090314160]
+position = Vector2(2.095, 26.77)
+scale = Vector2(1, 1.285)
+
+[editable path="levelSample"]

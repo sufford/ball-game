@@ -1,0 +1,263 @@
+[gd_scene format=3 uid="uid://c03rvks57si5y"]
+
+[ext_resource type="Texture2D" uid="uid://kjpnuss2il5n" path="res://images/klocka.png" id="1_868wo"]
+[ext_resource type="Script" uid="uid://d38310fvj1u1b" path="res://levelGeneral.gd" id="1_dc65j"]
+[ext_resource type="Texture2D" uid="uid://bgwqhnxl0dhx8" path="res://images/Star.png" id="3_lv3dl"]
+[ext_resource type="Texture2D" uid="uid://d3affdltuaro8" path="res://images/starGrey.png" id="4_yq8dr"]
+[ext_resource type="FontFile" uid="uid://duwe3k4vm7i3y" path="res://misc/DroidSansMono.ttf" id="6_868wo"]
+[ext_resource type="Texture2D" uid="uid://fks0x53w4wgg" path="res://images/TimeIsUpSign2.png" id="7_b3ot4"]
+[ext_resource type="Texture2D" uid="uid://d3r4r4ly3k8sy" path="res://images/ReadySign.png" id="7_dc65j"]
+[ext_resource type="AudioStream" uid="uid://dtpycwqg42uaq" path="res://sfx/TidSlutLjud2.mp3" id="7_yq8dr"]
+[ext_resource type="Texture2D" uid="uid://bjeb4rlpij27h" path="res://images/Boll3.png" id="8_yq8dr"]
+[ext_resource type="Script" uid="uid://b0xuboegi0f5d" path="res://ball.gd" id="9_b3ot4"]
+[ext_resource type="AudioStream" uid="uid://dtcshqn0nwvht" path="res://sfx/StarLjud.mp3" id="11_n33rb"]
+[ext_resource type="Texture2D" uid="uid://dw23rogsa37n8" path="res://images/Goal.png" id="12_x7d7k"]
+[ext_resource type="Texture2D" uid="uid://dmlf6a7a8256" path="res://images/Goal2.png" id="13_b5fkm"]
+
+[sub_resource type="FontVariation" id="FontVariation_bhunq"]
+base_font = ExtResource("6_868wo")
+spacing_glyph = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
+size = Vector2(20, 508)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dc65j"]
+size = Vector2(346, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
+size = Vector2(22, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sn0t7"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6f8o3"]
+size = Vector2(106, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qr0ht"]
+size = Vector2(28, 106)
+
+[node name="levelSample" type="Node2D" unique_id=656402220]
+script = ExtResource("1_dc65j")
+metadata/_edit_horizontal_guides_ = [-251.0]
+
+[node name="GUI" type="Node2D" parent="." unique_id=1061352212]
+
+[node name="Bar2" type="ColorRect" parent="GUI" unique_id=189728685]
+offset_right = 320.0
+offset_bottom = 62.0
+color = Color(0, 0, 0, 1)
+
+[node name="Klocka" type="Sprite2D" parent="GUI" unique_id=1902526274]
+position = Vector2(30, 13)
+texture = ExtResource("1_868wo")
+
+[node name="Star1" type="Sprite2D" parent="GUI" unique_id=1169326511]
+visible = false
+position = Vector2(139, 15.000001)
+scale = Vector2(0.8666667, 0.8666667)
+texture = ExtResource("3_lv3dl")
+
+[node name="Star2" type="Sprite2D" parent="GUI" unique_id=132371890]
+visible = false
+position = Vector2(165.00002, 14.925003)
+scale = Vector2(0.8666673, 0.8716666)
+texture = ExtResource("3_lv3dl")
+
+[node name="Star3" type="Sprite2D" parent="GUI" unique_id=233235976]
+visible = false
+position = Vector2(191.25052, 14.857317)
+scale = Vector2(0.8499655, 0.87617886)
+texture = ExtResource("3_lv3dl")
+
+[node name="StarGrey1" type="Sprite2D" parent="GUI" unique_id=1511270756]
+position = Vector2(139.00002, 15.5)
+scale = Vector2(0.86666685, 0.90000004)
+texture = ExtResource("4_yq8dr")
+
+[node name="StarGrey2" type="Sprite2D" parent="GUI" unique_id=777111874]
+position = Vector2(165, 15.499999)
+scale = Vector2(0.79999983, 0.8333333)
+texture = ExtResource("4_yq8dr")
+
+[node name="StarGrey3" type="Sprite2D" parent="GUI" unique_id=785550413]
+position = Vector2(191, 14.999999)
+scale = Vector2(0.8199997, 0.8805555)
+texture = ExtResource("4_yq8dr")
+
+[node name="StarScore" type="RichTextLabel" parent="GUI" unique_id=2001184119]
+offset_left = 126.0
+offset_top = 31.0
+offset_right = 205.0
+offset_bottom = 71.0
+theme_override_fonts/normal_font = ExtResource("6_868wo")
+theme_override_font_sizes/normal_font_size = 25
+text = "0"
+horizontal_alignment = 1
+
+[node name="Highscore" type="RichTextLabel" parent="GUI" unique_id=1572487193]
+offset_left = 222.0
+offset_top = 31.0
+offset_right = 301.0
+offset_bottom = 71.0
+theme_override_fonts/normal_font = ExtResource("6_868wo")
+theme_override_font_sizes/normal_font_size = 20
+text = "0"
+horizontal_alignment = 1
+
+[node name="TimerText" type="RichTextLabel" parent="GUI" unique_id=1080022664]
+offset_left = 20.0
+offset_top = 24.0
+offset_right = 99.0
+offset_bottom = 64.0
+theme_override_fonts/normal_font = ExtResource("6_868wo")
+theme_override_font_sizes/normal_font_size = 25
+text = "100"
+
+[node name="Label" type="Label" parent="GUI" unique_id=1717892824]
+offset_left = 219.0
+offset_top = 4.0
+offset_right = 314.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("FontVariation_bhunq")
+theme_override_font_sizes/font_size = 15
+text = "Highscore"
+
+[node name="TimerCountdown" type="Timer" parent="GUI" unique_id=1961545418]
+wait_time = 0.16
+
+[node name="TextureButton" type="TextureButton" parent="GUI" unique_id=1366053687]
+offset_left = 10.000001
+offset_top = 76.00001
+offset_right = 410.0
+offset_bottom = 276.0
+scale = Vector2(0.752, 0.752)
+texture_normal = ExtResource("7_dc65j")
+
+[node name="timeUp" type="TextureButton" parent="GUI" unique_id=1812496969]
+visible = false
+offset_left = 10.999998
+offset_top = 73.99999
+offset_right = 411.0
+offset_bottom = 274.0
+scale = Vector2(0.752, 0.752)
+texture_normal = ExtResource("7_b3ot4")
+
+[node name="loseSFX" type="AudioStreamPlayer2D" parent="GUI" unique_id=79254169]
+stream = ExtResource("7_yq8dr")
+
+[node name="CollisionLeft" type="Area2D" parent="." unique_id=2137900058]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionLeft" unique_id=2140702063]
+position = Vector2(-10, 254)
+shape = SubResource("RectangleShape2D_bhunq")
+
+[node name="CollisionRight" type="Area2D" parent="." unique_id=774050400]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionRight" unique_id=1264315838]
+position = Vector2(330, 254)
+shape = SubResource("RectangleShape2D_bhunq")
+
+[node name="CollisionUp" type="Area2D" parent="." unique_id=1652142503]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionUp" unique_id=225896144]
+position = Vector2(163, 51)
+shape = SubResource("RectangleShape2D_dc65j")
+
+[node name="CollisionDown" type="Area2D" parent="." unique_id=1840296177]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionDown" unique_id=854955694]
+position = Vector2(163, 491)
+shape = SubResource("RectangleShape2D_dc65j")
+
+[node name="Ball" type="CharacterBody2D" parent="." unique_id=25111045]
+script = ExtResource("9_b3ot4")
+ballMovementBySide = 1
+
+[node name="Area2D" type="Area2D" parent="Ball" unique_id=700137645]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball/Area2D" unique_id=2143614944]
+position = Vector2(320, 576)
+shape = SubResource("RectangleShape2D_riqys")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=1394879644]
+position = Vector2(160, 288)
+shape = SubResource("RectangleShape2D_riqys")
+
+[node name="Boll3" type="Sprite2D" parent="Ball/CollisionShape2D" unique_id=1745027118]
+scale = Vector2(0.21500002, 0.215)
+texture = ExtResource("8_yq8dr")
+metadata/_edit_lock_ = true
+
+[node name="Star" type="Area2D" parent="." unique_id=1109524826]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Star" unique_id=212980576 groups=["star"]]
+position = Vector2(53, 336)
+shape = SubResource("RectangleShape2D_sn0t7")
+
+[node name="Star" type="Sprite2D" parent="Star/CollisionShape2D" unique_id=954774858]
+position = Vector2(-0.5, -0.5)
+texture = ExtResource("3_lv3dl")
+metadata/_edit_lock_ = true
+
+[node name="Star2" type="Area2D" parent="." unique_id=1784611903]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Star2" unique_id=1035327153 groups=["star"]]
+position = Vector2(214, 409)
+shape = SubResource("RectangleShape2D_sn0t7")
+
+[node name="Star" type="Sprite2D" parent="Star2/CollisionShape2D" unique_id=1719112719]
+position = Vector2(-0.5, -0.5)
+texture = ExtResource("3_lv3dl")
+metadata/_edit_lock_ = true
+
+[node name="Star3" type="Area2D" parent="." unique_id=369519476]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Star3" unique_id=282654321 groups=["star"]]
+position = Vector2(271, 338)
+shape = SubResource("RectangleShape2D_sn0t7")
+
+[node name="Star" type="Sprite2D" parent="Star3/CollisionShape2D" unique_id=1628485653]
+position = Vector2(-0.5, -0.5)
+texture = ExtResource("3_lv3dl")
+metadata/_edit_lock_ = true
+
+[node name="star get" type="AudioStreamPlayer" parent="." unique_id=2133403481]
+stream = ExtResource("11_n33rb")
+
+[node name="Horizontal Goal" type="Node2D" parent="." unique_id=1878061415]
+
+[node name="Goal" type="Area2D" parent="Horizontal Goal" unique_id=1066474818]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Horizontal Goal/Goal" unique_id=290107193 groups=["goal"]]
+position = Vector2(267, 77)
+shape = SubResource("RectangleShape2D_6f8o3")
+
+[node name="Goal" type="Sprite2D" parent="Horizontal Goal/Goal/CollisionShape2D" unique_id=1112128228]
+texture = ExtResource("12_x7d7k")
+metadata/_edit_lock_ = true
+
+[node name="Vertical Goal" type="Node2D" parent="." unique_id=372597302]
+
+[node name="Goal" type="Area2D" parent="Vertical Goal" unique_id=1471812146]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vertical Goal/Goal" unique_id=642211390 groups=["goal"]]
+position = Vector2(-45, 77)
+shape = SubResource("RectangleShape2D_qr0ht")
+
+[node name="Goal2" type="Sprite2D" parent="Vertical Goal/Goal/CollisionShape2D" unique_id=2056192749]
+texture = ExtResource("13_b5fkm")
+metadata/_edit_lock_ = true
+
+[connection signal="timeout" from="GUI/TimerCountdown" to="." method="_on_timer_countdown_timeout"]
+[connection signal="pressed" from="GUI/TextureButton" to="." method="_on_texture_button_pressed"]
+[connection signal="pressed" from="GUI/timeUp" to="." method="_on_time_up_pressed"]
+[connection signal="body_entered" from="CollisionLeft" to="Ball" method="_on_collision_left_body_entered"]
+[connection signal="body_entered" from="CollisionRight" to="Ball" method="_on_collision_right_body_entered"]
+[connection signal="body_entered" from="CollisionUp" to="Ball" method="_on_collision_up_body_entered"]
+[connection signal="body_entered" from="CollisionDown" to="Ball" method="_on_collision_down_body_entered"]
+[connection signal="body_entered" from="Star" to="Ball" method="_on_star_body_entered"]
+[connection signal="body_entered" from="Star2" to="Ball" method="_on_star_2_body_entered"]
+[connection signal="body_entered" from="Star3" to="Ball" method="_on_star_3_body_entered"]
+[connection signal="body_entered" from="Horizontal Goal/Goal" to="Ball" method="_on_goal_body_entered"]
+[connection signal="body_entered" from="Vertical Goal/Goal" to="Ball" method="_on_goal_body_entered"]

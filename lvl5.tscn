@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://dfuljiswomeph"]
+
+[ext_resource type="PackedScene" uid="uid://c03rvks57si5y" path="res://level_sample.tscn" id="2_haihv"]
+[ext_resource type="Texture2D" uid="uid://halftetj1p8h" path="res://images/lv2_!.png" id="3_bfh20"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1esiv"]
+size = Vector2(12, 246)
+
+[node name="Node2D" type="Node2D" unique_id=1762327128]
+
+[node name="levelSample" parent="." unique_id=656402220 instance=ExtResource("2_haihv")]
+levelID = 5
+
+[node name="Ball" parent="levelSample" index="4" unique_id=25111045]
+position = Vector2(157, 108)
+ballMovementOpposite = 1
+
+[node name="CollisionShape2D" parent="levelSample/Star" parent_id_path=PackedInt32Array(656402220, 1109524826) index="0" unique_id=212980576]
+position = Vector2(272, 88)
+
+[node name="CollisionShape2D" parent="levelSample/Star2" parent_id_path=PackedInt32Array(656402220, 1784611903) index="0" unique_id=1035327153]
+position = Vector2(44, 88)
+
+[node name="CollisionShape2D" parent="levelSample/Star3" parent_id_path=PackedInt32Array(656402220, 369519476) index="0" unique_id=282654321]
+position = Vector2(158, 458)
+
+[node name="CollisionShape2D" parent="levelSample/Horizontal Goal/Goal" parent_id_path=PackedInt32Array(656402220, 1066474818) index="0" unique_id=290107193]
+position = Vector2(157, 77)
+
+[node name="Wall" parent="levelSample/Wall Horizontal" parent_id_path=PackedInt32Array(656402220, 1906297426) index="0" unique_id=887388451]
+position = Vector2(158, 422)
+scale = Vector2(0.55809206, 1)
+
+[node name="Wall" parent="levelSample/Wall Vertical" parent_id_path=PackedInt32Array(656402220, 1322010234) index="0" unique_id=1799765203]
+position = Vector2(95, 188)
+scale = Vector2(1, 1.2528)
+
+[node name="Wall2" type="StaticBody2D" parent="levelSample/Wall Vertical" parent_id_path=PackedInt32Array(656402220, 1322010234) index="1" unique_id=27088527]
+position = Vector2(218, 188)
+scale = Vector2(1, 1.2528)
+collision_priority = 100.0
+
+[node name="Wall" type="CollisionShape2D" parent="levelSample/Wall Vertical/Wall2" unique_id=1043534469]
+shape = SubResource("RectangleShape2D_1esiv")
+metadata/_edit_lock_ = true
+
+[node name="Lv2!" type="Sprite2D" parent="levelSample/Wall Vertical/Wall2/Wall" unique_id=1825696138]
+texture = ExtResource("3_bfh20")
+metadata/_edit_lock_ = true
+
+[editable path="levelSample"]

@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://y1e3tstpb6ig"]
+
+[ext_resource type="PackedScene" uid="uid://c03rvks57si5y" path="res://level_sample.tscn" id="2_2txf7"]
+[ext_resource type="Texture2D" uid="uid://clysyejvuxct3" path="res://images/lv2.png" id="3_ruasg"]
+[ext_resource type="Texture2D" uid="uid://0ms5qasr451d" path="res://images/DoorLigg.png" id="4_2txf7"]
+[ext_resource type="Script" uid="uid://qai3ex312au0" path="res://door_switch.gd" id="5_t5kfk"]
+[ext_resource type="Texture2D" uid="uid://c2r2gsyc3m8ut" path="res://images/DoorKnappsida.png" id="6_pepwm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2r0jt"]
+size = Vector2(220, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
+size = Vector2(100, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
+size = Vector2(20, 50)
+
+[node name="Node2D" type="Node2D" unique_id=342019974]
+
+[node name="levelSample" parent="." unique_id=656402220 instance=ExtResource("2_2txf7")]
+levelID = 16
+
+[node name="Ball" parent="levelSample" index="4" unique_id=25111045]
+position = Vector2(89, 255)
+ballSide = 0
+
+[node name="CollisionShape2D" parent="levelSample/Star" parent_id_path=PackedInt32Array(656402220, 1109524826) index="0" unique_id=212980576]
+position = Vector2(160, 86.000015)
+
+[node name="CollisionShape2D" parent="levelSample/Star2" parent_id_path=PackedInt32Array(656402220, 1784611903) index="0" unique_id=1035327153]
+position = Vector2(28, 86.000015)
+
+[node name="CollisionShape2D" parent="levelSample/Star3" parent_id_path=PackedInt32Array(656402220, 369519476) index="0" unique_id=282654321]
+position = Vector2(290, 85.000015)
+
+[node name="CollisionShape2D" parent="levelSample/Horizontal Goal/Goal" parent_id_path=PackedInt32Array(656402220, 1066474818) index="0" unique_id=290107193]
+position = Vector2(637, 94.000015)
+
+[node name="CollisionShape2D" parent="levelSample/Vertical Goal/Goal" parent_id_path=PackedInt32Array(656402220, 1471812146) index="0" unique_id=642211390]
+position = Vector2(12.000001, 434)
+
+[node name="Wall" parent="levelSample/Wall Horizontal" parent_id_path=PackedInt32Array(656402220, 1906297426) index="0" unique_id=887388451]
+position = Vector2(10.000001, 375)
+
+[node name="Wall2" type="StaticBody2D" parent="levelSample/Wall Horizontal" parent_id_path=PackedInt32Array(656402220, 1906297426) index="1" unique_id=1553225886]
+position = Vector2(310, 375)
+
+[node name="Wall" type="CollisionShape2D" parent="levelSample/Wall Horizontal/Wall2" unique_id=223356209]
+shape = SubResource("RectangleShape2D_2r0jt")
+metadata/_edit_lock_ = true
+
+[node name="Lv2" type="Sprite2D" parent="levelSample/Wall Horizontal/Wall2/Wall" unique_id=211025066]
+texture = ExtResource("3_ruasg")
+metadata/_edit_lock_ = true
+
+[node name="Wall3" type="StaticBody2D" parent="levelSample/Wall Horizontal" parent_id_path=PackedInt32Array(656402220, 1906297426) index="2" unique_id=2033363463]
+position = Vector2(10, 133)
+
+[node name="Wall" type="CollisionShape2D" parent="levelSample/Wall Horizontal/Wall3" unique_id=1293065638]
+shape = SubResource("RectangleShape2D_2r0jt")
+metadata/_edit_lock_ = true
+
+[node name="Lv2" type="Sprite2D" parent="levelSample/Wall Horizontal/Wall3/Wall" unique_id=282552367]
+texture = ExtResource("3_ruasg")
+metadata/_edit_lock_ = true
+
+[node name="Wall4" type="StaticBody2D" parent="levelSample/Wall Horizontal" parent_id_path=PackedInt32Array(656402220, 1906297426) index="3" unique_id=346454354]
+position = Vector2(310, 132.99998)
+
+[node name="Wall" type="CollisionShape2D" parent="levelSample/Wall Horizontal/Wall4" unique_id=998656128]
+shape = SubResource("RectangleShape2D_2r0jt")
+metadata/_edit_lock_ = true
+
+[node name="Lv2" type="Sprite2D" parent="levelSample/Wall Horizontal/Wall4/Wall" unique_id=961301003]
+texture = ExtResource("3_ruasg")
+metadata/_edit_lock_ = true
+
+[node name="Wall" parent="levelSample/Wall Vertical" parent_id_path=PackedInt32Array(656402220, 1322010234) index="0" unique_id=1799765203]
+position = Vector2(462, 372)
+
+[node name="X2" parent="levelSample" index="15" unique_id=746781043]
+position = Vector2(283, 431)
+
+[node name="Door" parent="levelSample" index="17" unique_id=1907459374]
+position = Vector2(159, 145.00002)
+
+[node name="DoorSwitch" parent="levelSample" index="18" unique_id=195556999]
+position = Vector2(310, 196.99998)
+inchAmounts = -100
+
+[node name="GUI" parent="levelSample" index="19" unique_id=1061352212]
+visible = true
+
+[node name="Door2" type="Node2D" parent="levelSample" unique_id=717518921]
+position = Vector2(159, 363)
+
+[node name="DoorHitbox" type="StaticBody2D" parent="levelSample/Door2" unique_id=1661310216]
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="levelSample/Door2/DoorHitbox" unique_id=853107449]
+shape = SubResource("RectangleShape2D_riqys")
+metadata/_edit_lock_ = true
+
+[node name="DoorLigg" type="Sprite2D" parent="levelSample/Door2/DoorHitbox/CollisionShape2D" unique_id=997241166]
+texture = ExtResource("4_2txf7")
+metadata/_edit_lock_ = true
+
+[node name="Door3" type="Node2D" parent="levelSample" unique_id=548431120]
+position = Vector2(213, 434)
+
+[node name="DoorHitbox" type="StaticBody2D" parent="levelSample/Door3" unique_id=1983353098]
+rotation = -1.5707964
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="levelSample/Door3/DoorHitbox" unique_id=1703618188]
+shape = SubResource("RectangleShape2D_riqys")
+metadata/_edit_lock_ = true
+
+[node name="DoorLigg" type="Sprite2D" parent="levelSample/Door3/DoorHitbox/CollisionShape2D" unique_id=927781749]
+texture = ExtResource("4_2txf7")
+metadata/_edit_lock_ = true
+
+[node name="DoorSwitch3" type="StaticBody2D" parent="levelSample" unique_id=2080822473 node_paths=PackedStringArray("affectedDoor") groups=["doorSwitch"]]
+position = Vector2(310, 314)
+script = ExtResource("5_t5kfk")
+affectedDoor = NodePath("../Door3/DoorHitbox")
+inchAmounts = 110
+
+[node name="DoorSwitch" type="CollisionShape2D" parent="levelSample/DoorSwitch3" unique_id=501454004 groups=["doorSwitch"]]
+shape = SubResource("RectangleShape2D_bhunq")
+metadata/_edit_lock_ = true
+
+[node name="DoorKnappsida" type="Sprite2D" parent="levelSample/DoorSwitch3/DoorSwitch" unique_id=2128516046]
+texture = ExtResource("6_pepwm")
+metadata/_edit_lock_ = true
+
+[node name="DoorSwitch2" type="StaticBody2D" parent="levelSample" unique_id=1640118217 node_paths=PackedStringArray("affectedDoor") groups=["doorSwitch"]]
+position = Vector2(9.999999, 252.99998)
+rotation = -3.1415927
+script = ExtResource("5_t5kfk")
+affectedDoor = NodePath("../Door2/DoorHitbox")
+inchAmounts = 100
+
+[node name="DoorSwitch" type="CollisionShape2D" parent="levelSample/DoorSwitch2" unique_id=1751484702 groups=["doorSwitch"]]
+shape = SubResource("RectangleShape2D_bhunq")
+metadata/_edit_lock_ = true
+
+[node name="DoorKnappsida" type="Sprite2D" parent="levelSample/DoorSwitch2/DoorSwitch" unique_id=198122731]
+texture = ExtResource("6_pepwm")
+metadata/_edit_lock_ = true
+
+[editable path="levelSample"]

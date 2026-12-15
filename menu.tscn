@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://dl0a3ehqkouk1"]
+
+[ext_resource type="Texture2D" uid="uid://plouck5tmhq3" path="res://images/BakgrundLevels.png" id="1_lti8b"]
+[ext_resource type="Script" uid="uid://me5cx7wnfneh" path="res://menu.gd" id="1_nrnbx"]
+[ext_resource type="Texture2D" uid="uid://b6fwqi4jb5lgy" path="res://images/Playknapp2.png" id="2_l48gv"]
+[ext_resource type="Texture2D" uid="uid://botfe0qe3ck0n" path="res://images/Levelsknapp2.png" id="3_ecwwl"]
+[ext_resource type="Texture2D" uid="uid://d2eil3f5qkmsq" path="res://images/HowKnapp2.png" id="4_kk3ma"]
+[ext_resource type="Texture2D" uid="uid://blep0jbtharx3" path="res://images/BallGameskylt.png" id="5_nrnbx"]
+[ext_resource type="Texture2D" uid="uid://bgwqhnxl0dhx8" path="res://images/Star.png" id="6_iqepy"]
+[ext_resource type="Texture2D" uid="uid://cnl81gdihypat" path="res://images/HowText.png" id="7_ecwwl"]
+[ext_resource type="Texture2D" uid="uid://dsi32dtivxa6u" path="res://images/CloseKryss.png" id="8_kk3ma"]
+[ext_resource type="AudioStream" uid="uid://d1xet1v2jvdio" path="res://sfx/HowMenyClosed.mp3" id="10_h1wq0"]
+[ext_resource type="AudioStream" uid="uid://r2aoaqt6uhym" path="res://sfx/HowMenyOpen.mp3" id="11_dwrpx"]
+[ext_resource type="AudioStream" uid="uid://bpd6dxv7wm222" path="res://sfx/Knappljud2.mp3" id="12_dwrpx"]
+
+[node name="Menu" type="Node2D" unique_id=1251806786]
+position = Vector2(0, -46)
+script = ExtResource("1_nrnbx")
+
+[node name="BakgrundLevels" type="Sprite2D" parent="." unique_id=1668804582]
+position = Vector2(160, 316)
+texture = ExtResource("1_lti8b")
+
+[node name="GUI" type="Node2D" parent="." unique_id=1340672623]
+position = Vector2(106, 460)
+scale = Vector2(1.2, 1.2)
+
+[node name="Star" type="Sprite2D" parent="GUI" unique_id=226686913]
+position = Vector2(133.33333, -150.83331)
+scale = Vector2(0.8333333, 0.8333333)
+texture = ExtResource("6_iqepy")
+
+[node name="Star2" type="Sprite2D" parent="GUI" unique_id=527972642]
+position = Vector2(-49.999996, -90.83331)
+scale = Vector2(0.8333333, 0.8333333)
+texture = ExtResource("6_iqepy")
+
+[node name="Star3" type="Sprite2D" parent="GUI" unique_id=1943719145]
+position = Vector2(91.66667, -27.5)
+scale = Vector2(0.8333333, 0.8333333)
+texture = ExtResource("6_iqepy")
+
+[node name="play" type="TextureButton" parent="GUI" unique_id=1401377058]
+offset_left = -49.999996
+offset_top = -50.000015
+offset_right = 50.000004
+offset_bottom = 49.999985
+action_mode = 0
+texture_normal = ExtResource("2_l48gv")
+metadata/_edit_use_anchors_ = true
+
+[node name="levels" type="TextureButton" parent="GUI" unique_id=971649840]
+offset_left = 62.499996
+offset_top = -139.16667
+offset_right = 162.5
+offset_bottom = -39.16667
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.6, 0.6)
+action_mode = 0
+texture_normal = ExtResource("3_ecwwl")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="how" type="TextureButton" parent="GUI" unique_id=1234292798]
+offset_left = -33.333332
+offset_top = -185.83336
+offset_right = 66.66667
+offset_bottom = -85.83336
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.43, 0.43)
+offset_transform_pivot = Vector2(-0.36, 0)
+action_mode = 0
+texture_normal = ExtResource("4_kk3ma")
+metadata/_edit_use_anchors_ = true
+
+[node name="BallGameskylt" type="Sprite2D" parent="GUI" unique_id=578553526]
+position = Vector2(45, -242.5)
+scale = Vector2(0.8333333, 0.8333333)
+texture = ExtResource("5_nrnbx")
+
+[node name="HowMenyClosed" type="AudioStreamPlayer2D" parent="." unique_id=1626786405]
+position = Vector2(160, 260)
+stream = ExtResource("10_h1wq0")
+
+[node name="HowMenyOpen" type="AudioStreamPlayer2D" parent="." unique_id=1760875128]
+position = Vector2(160, 260)
+stream = ExtResource("11_dwrpx")
+
+[node name="HowText" type="TextureButton" parent="." unique_id=1382063049]
+visible = false
+offset_left = 1.0
+offset_top = 35.0
+offset_right = 321.0
+offset_bottom = 565.0
+texture_normal = ExtResource("7_ecwwl")
+
+[node name="Close" type="TextureButton" parent="." unique_id=1797589447]
+offset_left = 275.0
+offset_top = 62.0
+offset_right = 305.0
+offset_bottom = 92.0
+texture_normal = ExtResource("8_kk3ma")
+metadata/_edit_use_anchors_ = true
+
+[node name="playSFX" type="AudioStreamPlayer" parent="." unique_id=1531727602]
+stream = ExtResource("12_dwrpx")
+
+[connection signal="pressed" from="GUI/play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="GUI/levels" to="." method="_on_levels_pressed"]
+[connection signal="pressed" from="GUI/how" to="." method="_on_how_pressed"]
+[connection signal="pressed" from="HowText" to="." method="_on_texture_button_pressed"]
+[connection signal="pressed" from="Close" to="." method="_on_close_pressed"]

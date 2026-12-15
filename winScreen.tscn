@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://dygq507vsa0qm"]
+
+[ext_resource type="Script" uid="uid://bb480pmjtnw70" path="res://win_screen.gd" id="1_rnb1p"]
+[ext_resource type="Texture2D" uid="uid://dw23rogsa37n8" path="res://images/Goal.png" id="2_ippub"]
+[ext_resource type="Texture2D" uid="uid://dckasa808ry4a" path="res://images/SnabbBollBild.png" id="3_dt8v6"]
+[ext_resource type="Texture2D" uid="uid://vfd1ndsjolv1" path="res://images/ScoreSign.png" id="4_hlhke"]
+[ext_resource type="Texture2D" uid="uid://grcufilohwyn" path="res://images/X2myntBild.png" id="5_6s3yv"]
+[ext_resource type="Texture2D" uid="uid://3d8vxa3ar45i" path="res://images/NewHighscoreSign2.png" id="5_b0hlk"]
+[ext_resource type="FontFile" uid="uid://duwe3k4vm7i3y" path="res://misc/DroidSansMono.ttf" id="6_rnb1p"]
+[ext_resource type="Texture2D" uid="uid://dd05kwbhqin3j" path="res://images/TillMenyn.png" id="7_hdth3"]
+[ext_resource type="Texture2D" uid="uid://c027hqfyln8a0" path="res://images/RestartLevel.png" id="8_h4fl5"]
+[ext_resource type="Texture2D" uid="uid://jle8bbpr1pei" path="res://images/NextLevel.png" id="9_cs0j5"]
+[ext_resource type="AudioStream" uid="uid://dpkpxtlyp0snp" path="res://sfx/TidSlutLjud.mp3" id="11_hdth3"]
+[ext_resource type="AudioStream" uid="uid://bvwc30vbwkmpk" path="res://sfx/NextLevelLjud.mp3" id="12_cs0j5"]
+[ext_resource type="AudioStream" uid="uid://dcutq14rwtqgp" path="res://sfx/BackToMenuLjud.mp3" id="13_csve8"]
+[ext_resource type="AudioStream" uid="uid://roo73l3va4fv" path="res://sfx/CounterLjudNY.mp3" id="14_csve8"]
+[ext_resource type="AudioStream" uid="uid://ey7we6jr6q7x" path="res://sfx/X2myntljud.mp3" id="15_xbtnw"]
+[ext_resource type="AudioStream" uid="uid://bcrohc2jwnvn5" path="res://sfx/NextLevelUnlockLjud.mp3" id="16_8jcg3"]
+
+[sub_resource type="FontVariation" id="FontVariation_csve8"]
+base_font = ExtResource("6_rnb1p")
+spacing_glyph = 1
+
+[node name="win" type="Node2D" unique_id=1060483513]
+script = ExtResource("1_rnb1p")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=369468792]
+offset_right = 320.0
+offset_bottom = 480.0
+color = Color(0, 0, 0, 1)
+
+[node name="Goal" type="Sprite2D" parent="." unique_id=2132257536]
+position = Vector2(160, 137)
+texture = ExtResource("2_ippub")
+
+[node name="SnabbBollBild" type="Sprite2D" parent="." unique_id=240744439]
+position = Vector2(160, 74)
+texture = ExtResource("3_dt8v6")
+
+[node name="ScoreSign" type="Sprite2D" parent="." unique_id=389417908]
+position = Vector2(161, 245)
+texture = ExtResource("4_hlhke")
+
+[node name="NewHighscoreSign2" type="Sprite2D" parent="." unique_id=892576974]
+visible = false
+position = Vector2(161, 244)
+texture = ExtResource("5_b0hlk")
+
+[node name="X2" type="Sprite2D" parent="." unique_id=678039483]
+visible = false
+position = Vector2(160, 329)
+texture = ExtResource("5_6s3yv")
+
+[node name="Label" type="Label" parent="." unique_id=1542357807]
+offset_left = 97.0
+offset_top = 158.0
+offset_right = 221.0
+offset_bottom = 205.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("FontVariation_csve8")
+theme_override_font_sizes/font_size = 39
+text = "0"
+horizontal_alignment = 1
+
+[node name="Next" type="TextureButton" parent="." unique_id=248156681]
+visible = false
+offset_left = 209.0
+offset_top = 364.0
+offset_right = 309.0
+offset_bottom = 424.0
+texture_normal = ExtResource("9_cs0j5")
+
+[node name="Home" type="TextureButton" parent="." unique_id=3729966]
+offset_left = 130.0
+offset_top = 364.0
+offset_right = 190.0
+offset_bottom = 424.0
+texture_normal = ExtResource("7_hdth3")
+
+[node name="Retry" type="TextureButton" parent="." unique_id=187235323]
+offset_left = 11.0
+offset_top = 364.0
+offset_right = 111.0
+offset_bottom = 424.0
+texture_normal = ExtResource("8_h4fl5")
+
+[node name="home" type="AudioStreamPlayer" parent="." unique_id=1146829168]
+stream = ExtResource("11_hdth3")
+
+[node name="next" type="AudioStreamPlayer" parent="." unique_id=771025019]
+stream = ExtResource("12_cs0j5")
+
+[node name="restart" type="AudioStreamPlayer" parent="." unique_id=2071645217]
+stream = ExtResource("13_csve8")
+
+[node name="score counting" type="AudioStreamPlayer" parent="." unique_id=2033104741]
+stream = ExtResource("14_csve8")
+autoplay = true
+parameters/looping = true
+
+[node name="x2" type="AudioStreamPlayer" parent="." unique_id=1577571468]
+stream = ExtResource("15_xbtnw")
+
+[node name="newScore" type="AudioStreamPlayer" parent="." unique_id=1089429974]
+stream = ExtResource("16_8jcg3")
+
+[node name="Timer" type="Timer" parent="." unique_id=597811166]
+wait_time = 0.02
+autostart = true
+
+[connection signal="pressed" from="Next" to="." method="_on_next_pressed"]
+[connection signal="pressed" from="Home" to="." method="_on_home_pressed"]
+[connection signal="pressed" from="Retry" to="." method="_on_retry_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

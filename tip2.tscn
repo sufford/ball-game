@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bf0dh3nhrhqeq"]
+
+[ext_resource type="Script" uid="uid://b2eiwkn52dj0f" path="res://tip.gd" id="1_hrv7q"]
+[ext_resource type="Texture2D" uid="uid://qgnc68vt5fum" path="res://images/InnanLV1.png" id="1_xduio"]
+[ext_resource type="Texture2D" uid="uid://jle8bbpr1pei" path="res://images/NextLevel.png" id="2_hrv7q"]
+[ext_resource type="AudioStream" uid="uid://bvwc30vbwkmpk" path="res://sfx/NextLevelLjud.mp3" id="4_1uoe0"]
+
+[node name="tip2" type="Node2D" unique_id=988154988]
+script = ExtResource("1_hrv7q")
+
+[node name="InnanLv1" type="Sprite2D" parent="." unique_id=1629210386]
+texture = ExtResource("1_xduio")
+centered = false
+
+[node name="toLVL1" type="TextureButton" parent="." unique_id=1035161766]
+offset_left = 110.0
+offset_top = 395.0
+offset_right = 210.00005
+offset_bottom = 455.0
+texture_normal = ExtResource("2_hrv7q")
+
+[node name="sfx" type="AudioStreamPlayer" parent="." unique_id=1425017569]
+stream = ExtResource("4_1uoe0")
+
+[connection signal="pressed" from="toLVL1" to="." method="_on_to_lvl_1_pressed"]

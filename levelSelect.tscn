@@ -1,0 +1,928 @@
+[gd_scene format=3 uid="uid://cwi3inc80fa2a"]
+
+[ext_resource type="Script" uid="uid://ccx7d41h7jccn" path="res://level_select.gd" id="1_dd5e4"]
+[ext_resource type="Texture2D" uid="uid://plouck5tmhq3" path="res://images/BakgrundLevels.png" id="1_hcwwl"]
+[ext_resource type="Texture2D" uid="uid://dd05kwbhqin3j" path="res://images/TillMenyn.png" id="2_dd5e4"]
+[ext_resource type="FontFile" uid="uid://duwe3k4vm7i3y" path="res://misc/DroidSansMono.ttf" id="4_eba6h"]
+[ext_resource type="Texture2D" uid="uid://bhyq8606iucnc" path="res://images/Levelsknapp11.png" id="6_eba6h"]
+[ext_resource type="AudioStream" uid="uid://dpkpxtlyp0snp" path="res://sfx/TidSlutLjud.mp3" id="6_f36ha"]
+[ext_resource type="Texture2D" uid="uid://3vq3todgu1k" path="res://images/LockedLevelsknapp.png" id="7_d0tn1"]
+[ext_resource type="AudioStream" uid="uid://bpd6dxv7wm222" path="res://sfx/Knappljud2.mp3" id="7_f6s4g"]
+[ext_resource type="Script" uid="uid://b7754dlyh0tpn" path="res://levelIDbutton.gd" id="9_2pbo1"]
+
+[sub_resource type="FontVariation" id="FontVariation_d0tn1"]
+base_font = ExtResource("4_eba6h")
+spacing_glyph = 1
+
+[node name="Node2D" type="Node2D" unique_id=479607946]
+script = ExtResource("1_dd5e4")
+
+[node name="BakgrundLevels" type="Sprite2D" parent="." unique_id=253021685]
+position = Vector2(160, 270)
+texture = ExtResource("1_hcwwl")
+
+[node name="Home" type="TextureButton" parent="." unique_id=395078047]
+offset_left = 30.000004
+offset_top = 4.0
+offset_right = 90.0
+offset_bottom = 64.0
+scale = Vector2(0.665, 0.665)
+texture_normal = ExtResource("2_dd5e4")
+
+[node name="Label" type="Label" parent="." unique_id=1707219850]
+offset_left = 98.0
+offset_top = 8.0
+offset_right = 222.0
+offset_bottom = 31.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("FontVariation_d0tn1")
+theme_override_font_sizes/font_size = 19
+text = "Level 1-16"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1202872010]
+stream = ExtResource("6_f36ha")
+
+[node name="sfx" type="AudioStreamPlayer" parent="." unique_id=1425472897]
+stream = ExtResource("7_f6s4g")
+
+[node name="1" type="Node2D" parent="." unique_id=1486265406]
+position = Vector2(55, 94)
+
+[node name="Level" type="TextureButton" parent="1" unique_id=2065313264]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+disabled = true
+action_mode = 0
+texture_normal = ExtResource("6_eba6h")
+texture_disabled = ExtResource("7_d0tn1")
+script = ExtResource("9_2pbo1")
+levelID = 1
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="1/Level" unique_id=604328436]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 60.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("4_eba6h")
+theme_override_font_sizes/font_size = 21
+text = "ID"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="HSBar" type="ColorRect" parent="1" unique_id=1841073166]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+color = Color(1, 0.7882353, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="HS" type="Label" parent="1" unique_id=1539991991]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_eba6h")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="2" type="Node2D" parent="." unique_id=1175411544]
+position = Vector2(125, 94)
+
+[node name="Level" type="TextureButton" parent="2" unique_id=734800393]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+disabled = true
+action_mode = 0
+texture_normal = ExtResource("6_eba6h")
+texture_disabled = ExtResource("7_d0tn1")
+script = ExtResource("9_2pbo1")
+levelID = 2
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="2/Level" unique_id=1286532678]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 60.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("4_eba6h")
+theme_override_font_sizes/font_size = 21
+text = "ID"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="HSBar" type="ColorRect" parent="2" unique_id=890961113]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+color = Color(1, 0.7882353, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="HS" type="Label" parent="2" unique_id=1563910343]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_eba6h")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="3" type="Node2D" parent="." unique_id=990324912]
+position = Vector2(195, 94)
+
+[node name="Level" type="TextureButton" parent="3" unique_id=1708766578]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+disabled = true
+action_mode = 0
+texture_normal = ExtResource("6_eba6h")
+texture_disabled = ExtResource("7_d0tn1")
+script = ExtResource("9_2pbo1")
+levelID = 3
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="3/Level" unique_id=1976186723]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 60.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("4_eba6h")
+theme_override_font_sizes/font_size = 21
+text = "ID"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="HSBar" type="ColorRect" parent="3" unique_id=1061501206]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+color = Color(1, 0.7882353, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="HS" type="Label" parent="3" unique_id=846975428]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_eba6h")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="4" type="Node2D" parent="." unique_id=1342991674]
+position = Vector2(265, 94)
+
+[node name="Level" type="TextureButton" parent="4" unique_id=679585787]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+disabled = true
+action_mode = 0
+texture_normal = ExtResource("6_eba6h")
+texture_disabled = ExtResource("7_d0tn1")
+script = ExtResource("9_2pbo1")
+levelID = 4
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="4/Level" unique_id=1094179520]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 60.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("4_eba6h")
+theme_override_font_sizes/font_size = 21
+text = "ID"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="HSBar" type="ColorRect" parent="4" unique_id=230775065]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+color = Color(1, 0.7882353, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="HS" type="Label" parent="4" unique_id=2119292049]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_eba6h")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="5" type="Node2D" parent="." unique_id=1655511795]
+position = Vector2(55, 194)
+
+[node name="Level" type="TextureButton" parent="5" unique_id=1592006357]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+disabled = true
+action_mode = 0
+texture_normal = ExtResource("6_eba6h")
+texture_disabled = ExtResource("7_d0tn1")
+script = ExtResource("9_2pbo1")
+levelID = 5
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="5/Level" unique_id=1909147666]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 60.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("4_eba6h")
+theme_override_font_sizes/font_size = 21
+text = "ID"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="HSBar" type="ColorRect" parent="5" unique_id=695917410]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+color = Color(1, 0.7882353, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="HS" type="Label" parent="5" unique_id=328409078]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_eba6h")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="6" type="Node2D" parent="." unique_id=1477612393]
+position = Vector2(125, 194)
+
+[node name="Level" type="TextureButton" parent="6" unique_id=1143903316]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+disabled = true
+action_mode = 0
+texture_normal = ExtResource("6_eba6h")
+texture_disabled = ExtResource("7_d0tn1")
+script = ExtResource("9_2pbo1")
+levelID = 6
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="6/Level" unique_id=2022550498]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 60.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("4_eba6h")
+theme_override_font_sizes/font_size = 21
+text = "ID"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="HSBar" type="ColorRect" parent="6" unique_id=1889647242]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+color = Color(1, 0.7882353, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="HS" type="Label" parent="6" unique_id=1039178389]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_eba6h")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="7" type="Node2D" parent="." unique_id=1652428786]
+position = Vector2(195, 194)
+
+[node name="Level" type="TextureButton" parent="7" unique_id=163232748]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+disabled = true
+action_mode = 0
+texture_normal = ExtResource("6_eba6h")
+texture_disabled = ExtResource("7_d0tn1")
+script = ExtResource("9_2pbo1")
+levelID = 7
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="7/Level" unique_id=1671766244]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 60.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("4_eba6h")
+theme_override_font_sizes/font_size = 21
+text = "ID"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="HSBar" type="ColorRect" parent="7" unique_id=169230990]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+color = Color(1, 0.7882353, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="HS" type="Label" parent="7" unique_id=197705618]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_eba6h")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="8" type="Node2D" parent="." unique_id=1560800100]
+position = Vector2(265, 194)
+
+[node name="Level" type="TextureButton" parent="8" unique_id=994755985]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+disabled = true
+action_mode = 0
+texture_normal = ExtResource("6_eba6h")
+texture_disabled = ExtResource("7_d0tn1")
+script = ExtResource("9_2pbo1")
+levelID = 8
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="8/Level" unique_id=223355349]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 60.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("4_eba6h")
+theme_override_font_sizes/font_size = 21
+text = "ID"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="HSBar" type="ColorRect" parent="8" unique_id=11360644]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+color = Color(1, 0.7882353, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="HS" type="Label" parent="8" unique_id=1501622238]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_eba6h")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="9" type="Node2D" parent="." unique_id=89086023]
+position = Vector2(55, 295)
+
+[node name="Level" type="TextureButton" parent="9" unique_id=1017374111]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+disabled = true
+action_mode = 0
+texture_normal = ExtResource("6_eba6h")
+texture_disabled = ExtResource("7_d0tn1")
+script = ExtResource("9_2pbo1")
+levelID = 9
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="9/Level" unique_id=1273534516]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 60.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("4_eba6h")
+theme_override_font_sizes/font_size = 21
+text = "ID"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="HSBar" type="ColorRect" parent="9" unique_id=1477429227]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+color = Color(1, 0.7882353, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="HS" type="Label" parent="9" unique_id=976132199]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_eba6h")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="10" type="Node2D" parent="." unique_id=550974579]
+position = Vector2(125, 295)
+
+[node name="Level" type="TextureButton" parent="10" unique_id=354457185]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+disabled = true
+action_mode = 0
+texture_normal = ExtResource("6_eba6h")
+texture_disabled = ExtResource("7_d0tn1")
+script = ExtResource("9_2pbo1")
+levelID = 10
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="10/Level" unique_id=1020996217]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 60.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("4_eba6h")
+theme_override_font_sizes/font_size = 21
+text = "ID"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="HSBar" type="ColorRect" parent="10" unique_id=1549226311]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+color = Color(1, 0.7882353, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="HS" type="Label" parent="10" unique_id=451757226]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_eba6h")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="11" type="Node2D" parent="." unique_id=474051464]
+position = Vector2(195, 295)
+
+[node name="Level" type="TextureButton" parent="11" unique_id=741754142]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+disabled = true
+action_mode = 0
+texture_normal = ExtResource("6_eba6h")
+texture_disabled = ExtResource("7_d0tn1")
+script = ExtResource("9_2pbo1")
+levelID = 11
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="11/Level" unique_id=1978598674]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 60.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("4_eba6h")
+theme_override_font_sizes/font_size = 21
+text = "ID"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="HSBar" type="ColorRect" parent="11" unique_id=367064762]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+color = Color(1, 0.7882353, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="HS" type="Label" parent="11" unique_id=498292736]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_eba6h")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="12" type="Node2D" parent="." unique_id=1138993070]
+position = Vector2(265, 295)
+
+[node name="Level" type="TextureButton" parent="12" unique_id=793643649]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+disabled = true
+action_mode = 0
+texture_normal = ExtResource("6_eba6h")
+texture_disabled = ExtResource("7_d0tn1")
+script = ExtResource("9_2pbo1")
+levelID = 12
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="12/Level" unique_id=1990916719]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 60.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("4_eba6h")
+theme_override_font_sizes/font_size = 21
+text = "ID"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="HSBar" type="ColorRect" parent="12" unique_id=1837956065]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+color = Color(1, 0.7882353, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="HS" type="Label" parent="12" unique_id=31135148]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_eba6h")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="13" type="Node2D" parent="." unique_id=2048940730]
+position = Vector2(55, 394)
+
+[node name="Level" type="TextureButton" parent="13" unique_id=2044952320]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+disabled = true
+action_mode = 0
+texture_normal = ExtResource("6_eba6h")
+texture_disabled = ExtResource("7_d0tn1")
+script = ExtResource("9_2pbo1")
+levelID = 13
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="13/Level" unique_id=1444505605]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 60.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("4_eba6h")
+theme_override_font_sizes/font_size = 21
+text = "ID"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="HSBar" type="ColorRect" parent="13" unique_id=1746664737]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+color = Color(1, 0.7882353, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="HS" type="Label" parent="13" unique_id=900627608]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_eba6h")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="14" type="Node2D" parent="." unique_id=771116079]
+position = Vector2(125, 394)
+
+[node name="Level" type="TextureButton" parent="14" unique_id=1400416327]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+disabled = true
+action_mode = 0
+texture_normal = ExtResource("6_eba6h")
+texture_disabled = ExtResource("7_d0tn1")
+script = ExtResource("9_2pbo1")
+levelID = 14
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="14/Level" unique_id=768104445]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 60.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("4_eba6h")
+theme_override_font_sizes/font_size = 21
+text = "ID"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="HSBar" type="ColorRect" parent="14" unique_id=1557802979]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+color = Color(1, 0.7882353, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="HS" type="Label" parent="14" unique_id=1240449868]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_eba6h")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="15" type="Node2D" parent="." unique_id=1460319668]
+position = Vector2(195, 394)
+
+[node name="Level" type="TextureButton" parent="15" unique_id=1335500355]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+disabled = true
+action_mode = 0
+texture_normal = ExtResource("6_eba6h")
+texture_disabled = ExtResource("7_d0tn1")
+script = ExtResource("9_2pbo1")
+levelID = 15
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="15/Level" unique_id=2113914671]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 60.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("4_eba6h")
+theme_override_font_sizes/font_size = 21
+text = "ID"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="HSBar" type="ColorRect" parent="15" unique_id=1401174217]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+color = Color(1, 0.7882353, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="HS" type="Label" parent="15" unique_id=432157478]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_eba6h")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="16" type="Node2D" parent="." unique_id=878333639]
+position = Vector2(265, 394)
+
+[node name="Level" type="TextureButton" parent="16" unique_id=1731618033]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+disabled = true
+action_mode = 0
+texture_normal = ExtResource("6_eba6h")
+texture_disabled = ExtResource("7_d0tn1")
+script = ExtResource("9_2pbo1")
+levelID = 16
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="16/Level" unique_id=876902548]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 60.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("4_eba6h")
+theme_override_font_sizes/font_size = 21
+text = "ID"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="HSBar" type="ColorRect" parent="16" unique_id=996649693]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+color = Color(1, 0.7882353, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="HS" type="Label" parent="16" unique_id=1224948868]
+offset_left = -31.0
+offset_top = 30.0
+offset_right = 29.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_eba6h")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Home" to="." method="_on_home_pressed"]
+[connection signal="pressed" from="1/Level" to="." method="_on_level_pressed"]
+[connection signal="pressed" from="2/Level" to="." method="_on_level_pressed"]
+[connection signal="pressed" from="3/Level" to="." method="_on_level_pressed"]
+[connection signal="pressed" from="4/Level" to="." method="_on_level_pressed"]
+[connection signal="pressed" from="5/Level" to="." method="_on_level_pressed"]
+[connection signal="pressed" from="6/Level" to="." method="_on_level_pressed"]
+[connection signal="pressed" from="7/Level" to="." method="_on_level_pressed"]
+[connection signal="pressed" from="8/Level" to="." method="_on_level_pressed"]
+[connection signal="pressed" from="9/Level" to="." method="_on_level_pressed"]
+[connection signal="pressed" from="10/Level" to="." method="_on_level_pressed"]
+[connection signal="pressed" from="11/Level" to="." method="_on_level_pressed"]
+[connection signal="pressed" from="12/Level" to="." method="_on_level_pressed"]
+[connection signal="pressed" from="13/Level" to="." method="_on_level_pressed"]
+[connection signal="pressed" from="14/Level" to="." method="_on_level_pressed"]
+[connection signal="pressed" from="15/Level" to="." method="_on_level_pressed"]
+[connection signal="pressed" from="16/Level" to="." method="_on_level_pressed"]

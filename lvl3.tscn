@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bgabg0wst0co5"]
+
+[ext_resource type="PackedScene" uid="uid://c03rvks57si5y" path="res://level_sample.tscn" id="2_f8qvg"]
+[ext_resource type="Texture2D" uid="uid://clysyejvuxct3" path="res://images/lv2.png" id="3_rv5w0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2r0jt"]
+size = Vector2(220, 12)
+
+[node name="Node2D" type="Node2D" unique_id=430178110]
+
+[node name="levelSample" parent="." unique_id=656402220 instance=ExtResource("2_f8qvg")]
+levelID = 3
+
+[node name="Ball" parent="levelSample" index="4" unique_id=25111045]
+position = Vector2(56, 433)
+ballSide = 0
+
+[node name="CollisionShape2D" parent="levelSample/Star" parent_id_path=PackedInt32Array(656402220, 1109524826) index="0" unique_id=212980576]
+position = Vector2(21, 107)
+
+[node name="CollisionShape2D" parent="levelSample/Star2" parent_id_path=PackedInt32Array(656402220, 1784611903) index="0" unique_id=1035327153]
+position = Vector2(22, 217)
+
+[node name="CollisionShape2D" parent="levelSample/Star3" parent_id_path=PackedInt32Array(656402220, 369519476) index="0" unique_id=282654321]
+position = Vector2(22, 331)
+
+[node name="Wall" parent="levelSample/Wall Horizontal" parent_id_path=PackedInt32Array(656402220, 1906297426) index="0" unique_id=887388451]
+position = Vector2(110, 384)
+
+[node name="Wall" parent="levelSample/Wall Vertical" parent_id_path=PackedInt32Array(656402220, 1322010234) index="0" unique_id=1799765203]
+position = Vector2(-133, 270)
+
+[node name="Wall Horizontal2" type="Node2D" parent="levelSample" unique_id=720146325]
+position = Vector2(0, -110)
+
+[node name="Wall" type="Area2D" parent="levelSample/Wall Horizontal2" unique_id=1170961103]
+position = Vector2(110, 384)
+
+[node name="Wall" type="CollisionShape2D" parent="levelSample/Wall Horizontal2/Wall" unique_id=1407720278]
+shape = SubResource("RectangleShape2D_2r0jt")
+metadata/_edit_lock_ = true
+
+[node name="Lv2" type="Sprite2D" parent="levelSample/Wall Horizontal2/Wall/Wall" unique_id=1132712454]
+texture = ExtResource("3_rv5w0")
+metadata/_edit_lock_ = true
+
+[node name="Wall Horizontal3" type="Node2D" parent="levelSample" unique_id=717744667]
+position = Vector2(0, -224)
+
+[node name="Wall" type="Area2D" parent="levelSample/Wall Horizontal3" unique_id=1071665793]
+position = Vector2(110, 384)
+
+[node name="Wall" type="CollisionShape2D" parent="levelSample/Wall Horizontal3/Wall" unique_id=2129979959]
+shape = SubResource("RectangleShape2D_2r0jt")
+metadata/_edit_lock_ = true
+
+[node name="Lv2" type="Sprite2D" parent="levelSample/Wall Horizontal3/Wall/Wall" unique_id=1546910332]
+texture = ExtResource("3_rv5w0")
+metadata/_edit_lock_ = true
+
+[connection signal="body_entered" from="levelSample/Wall Horizontal2/Wall" to="levelSample/Ball" method="_on_wall_body_entered"]
+[connection signal="body_entered" from="levelSample/Wall Horizontal3/Wall" to="levelSample/Ball" method="_on_wall_body_entered"]
+
+[editable path="levelSample"]

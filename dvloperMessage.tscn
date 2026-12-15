@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bk5yuuupoa3i1"]
+
+[ext_resource type="Script" uid="uid://b2eiwkn52dj0f" path="res://tip.gd" id="1_417eh"]
+[ext_resource type="Texture2D" uid="uid://dpj4b5tqrofv2" path="res://images/Slutbild.png" id="1_ohofq"]
+[ext_resource type="AudioStream" uid="uid://dpkpxtlyp0snp" path="res://sfx/TidSlutLjud.mp3" id="3_wt623"]
+
+[node name="Node2D" type="Node2D" unique_id=2074023926]
+script = ExtResource("1_417eh")
+
+[node name="Message" type="TextureButton" parent="." unique_id=1333616776]
+offset_top = -26.0
+offset_right = 320.0
+offset_bottom = 504.0
+texture_normal = ExtResource("1_ohofq")
+
+[node name="sfx" type="AudioStreamPlayer" parent="." unique_id=1265902833]
+stream = ExtResource("3_wt623")
+
+[connection signal="pressed" from="Message" to="." method="_on_message_pressed"]

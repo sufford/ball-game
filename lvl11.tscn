@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://6e710b5tghnq"]
+
+[ext_resource type="PackedScene" uid="uid://c03rvks57si5y" path="res://level_sample.tscn" id="2_4pc8b"]
+
+[node name="Node2D" type="Node2D" unique_id=94056274]
+
+[node name="levelSample" parent="." unique_id=656402220 instance=ExtResource("2_4pc8b")]
+levelID = 11
+
+[node name="Ball" parent="levelSample" index="4" unique_id=25111045]
+position = Vector2(72, 308)
+ballSide = 0
+ballMovementOpposite = 1
+
+[node name="CollisionShape2D" parent="levelSample/Star" parent_id_path=PackedInt32Array(656402220, 1109524826) index="0" unique_id=212980576]
+position = Vector2(160, 166)
+
+[node name="CollisionShape2D" parent="levelSample/Star2" parent_id_path=PackedInt32Array(656402220, 1784611903) index="0" unique_id=1035327153]
+position = Vector2(75, 82)
+
+[node name="CollisionShape2D" parent="levelSample/Star3" parent_id_path=PackedInt32Array(656402220, 369519476) index="0" unique_id=282654321]
+position = Vector2(247, 244)
+
+[node name="CollisionShape2D" parent="levelSample/Horizontal Goal/Goal" parent_id_path=PackedInt32Array(656402220, 1066474818) index="0" unique_id=290107193]
+position = Vector2(-169, 98)
+
+[node name="CollisionShape2D" parent="levelSample/Vertical Goal/Goal" parent_id_path=PackedInt32Array(656402220, 1471812146) index="0" unique_id=642211390]
+position = Vector2(14, 427)
+
+[node name="Wall" parent="levelSample/Wall Horizontal" parent_id_path=PackedInt32Array(656402220, 1906297426) index="0" unique_id=887388451]
+position = Vector2(160, 274)
+
+[node name="Wall" parent="levelSample/Wall Vertical" parent_id_path=PackedInt32Array(656402220, 1322010234) index="0" unique_id=1799765203]
+position = Vector2(532, 288)
+
+[node name="X2" parent="levelSample" index="15" unique_id=746781043]
+position = Vector2(158, 372)
+
+[editable path="levelSample"]
