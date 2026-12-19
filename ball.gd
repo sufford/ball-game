@@ -12,7 +12,10 @@ func _ready() -> void:
 	pass
 
 func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed("ballSideSwitch"):
+	if Input.is_action_just_pressed("return"):
+		AndroidTransition.change_scene_to_file("menu.tscn")
+	
+	if Input.is_action_just_pressed("ballSideSwitch") and $"../GUI/TextureButton".visible == false:
 		ballSideMovement = not ballSideMovement
 		ballSide = 0+(1*int(ballSideMovement))
 	

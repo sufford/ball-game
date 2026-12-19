@@ -38,14 +38,14 @@ position = Vector2(162, 274)
 position = Vector2(160, 269)
 scale = Vector2(1, 1.215)
 
-[node name="X2" parent="levelSample" index="16" unique_id=746781043]
+[node name="X2" parent="levelSample" index="15" unique_id=746781043]
 position = Vector2(197, 309)
 
-[node name="Door" parent="levelSample" index="18" unique_id=1907459374]
+[node name="Door" parent="levelSample" index="17" unique_id=1907459374]
 position = Vector2(147, 111)
 rotation = -1.5707964
 
-[node name="DoorSwitch" parent="levelSample" index="19" unique_id=195556999]
+[node name="DoorSwitch" parent="levelSample" index="18" unique_id=195556999]
 position = Vector2(143, 385)
 inchAmounts = 60
 
@@ -68,7 +68,7 @@ position = Vector2(177, 152)
 rotation = -3.1415927
 script = ExtResource("4_kji6c")
 affectedDoor = NodePath("../Door2/DoorHitbox")
-inchAmounts = 52
+inchAmounts = -52
 
 [node name="DoorSwitch" type="CollisionShape2D" parent="levelSample/DoorSwitch2" unique_id=650219346 groups=["doorSwitch"]]
 shape = SubResource("RectangleShape2D_bhunq")
